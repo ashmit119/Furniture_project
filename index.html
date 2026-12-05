@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handcrafted Furniture Workshop Gallery</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Handcrafted Furniture Workshop Gallery</h1>
+        <p class="subtitle">Floor Staff Inventory &amp; Custom Build Log</p>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#gallery-section">Gallery</a></li>
+          <li><a href="#inquiry-section">Log Inquiry</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section id="gallery-section" class="section" aria-labelledby="gallery-heading">
+      <div class="section-header">
+        <h2 id="gallery-heading">Workshop Pieces</h2>
+      </div>
+
+      <div class="controls" role="search" aria-label="Filter workshop pieces">
+        <div class="control-group">
+          <label for="search-input">Search pieces</label>
+          <input
+            type="search"
+            id="search-input"
+            name="search"
+            placeholder="Search by name, wood, or status..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="control-group">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" name="category">
+            <option value="all">All Categories</option>
+            <option value="Tables">Tables</option>
+            <option value="Chairs">Chairs</option>
+            <option value="Cabinets">Cabinets</option>
+            <option value="Shelving">Shelving</option>
+            <option value="Benches">Benches</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="gallery-status" class="status-region" aria-live="polite" aria-atomic="true"></div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <section id="inquiry-section" class="section" aria-labelledby="inquiry-heading">
+      <div class="section-header">
+        <h2 id="inquiry-heading">Log New Inquiry or Piece</h2>
+        <p class="section-desc">Submit a custom build inquiry or log a new piece for the workshop floor.</p>
+      </div>
+
+      <form id="inquiry-form" class="inquiry-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inquiry-name">Staff or Client Name</label>
+            <input
+              type="text"
+              id="inquiry-name"
+              name="name"
+              required
+              aria-describedby="inquiry-name-error"
+              autocomplete="name"
+            >
+            <p id="inquiry-name-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="inquiry-email">Contact Email</label>
+            <input
+              type="email"
+              id="inquiry-email"
+              name="email"
+              required
+              aria-describedby="inquiry-email-error"
+              autocomplete="email"
+            >
+            <p id="inquiry-email-error" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inquiry-category">Category</label>
+          <select
+            id="inquiry-category"
+            name="category"
+            required
+            aria-describedby="inquiry-category-error"
+          >
+            <option value="">Select a category</option>
+            <option value="Tables">Tables</option>
+            <option value="Chairs">Chairs</option>
+            <option value="Cabinets">Cabinets</option>
+            <option value="Shelving">Shelving</option>
+            <option value="Benches">Benches</option>
+          </select>
+          <p id="inquiry-category-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="inquiry-message">Notes / Specifications</label>
+          <textarea
+            id="inquiry-message"
+            name="message"
+            rows="4"
+            required
+            aria-describedby="inquiry-message-error"
+            placeholder="Describe wood type, dimensions, or build notes..."
+          ></textarea>
+          <p id="inquiry-message-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Submit Inquiry</button>
+        </div>
+
+        <div id="form-status" class="status-region" aria-live="polite" aria-atomic="true"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Handcrafted Furniture Workshop &mdash; Internal Floor Operations</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
